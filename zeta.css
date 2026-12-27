@@ -1,0 +1,212 @@
+@charset "utf-8";
+
+/* 字体 */
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
+
+@import url(https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100;300;400;700;900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@100;300;400;700;900&display=swap);
+
+:root {
+    --mc-accent: 102, 109, 204;
+    --mc-white: 245, 245, 245;
+    --mc-black: 20, 20, 20;
+    --main-text-color: var(--mc-black);
+    --main-background-color: var(--mc-white);
+    --link-color: var(--mc-accent);
+
+    --header-width: 64rem;
+    --header-height: 10.125rem;
+    --top-bar-height: 1.375rem;
+    --logo: url("https://hormress.github.io/SCP/image/logo/main/black.svg");
+    --logo-size: 6rem;
+    --title-size: calc(var(--true-font-size) * 3);
+    --title-color: var(--main-text-color);
+    --subtitle-size: calc(var(--true-font-size) * 1.25);
+    --subtitle-color: var(--main-text-color);
+
+    --main-content-width: 72rem;
+
+    font-size: 16px; /* 1REM=16PX */
+
+    --base-font-size: 1rem;
+    --true-font-size: clamp(
+        calc(var(--base-font-size) * 0.925),
+        calc(var(--base-font-size) * 0.875 + 0.15dvw),
+        calc(var(--base-font-size) * 1)
+    );
+
+    --header-font: var(--display-font);
+    --title-font: var(--display-font);
+    --body-font: var(--sans-font);
+    --code-font: var(--mono-font);
+
+    --display-font: "Familjen Grotesk", "Noto Sans SC", sans-serif;
+    --serif-font: "Libertinus Serif", "Noto Serif SC", serif;
+    --sans-font: "Google Sans", "Noto Sans SC", sans-serif;
+    --mono-font: "Fira Code", monospace;
+}
+
+/* 页面 */
+
+body {
+    font-family: var(--body-font);
+    font-size: var(--true-font-size);
+    background-color: rgb(var(--main-background-color));
+}
+
+#container-wrap {
+    background-repeat: repeat-x;
+}
+
+#content-wrap {
+    position: relative;
+    margin: 2rem auto 0;
+    width: var(--main-content-width);
+    min-height: 60rem;
+}
+
+#main-content {
+    margin-left: 18em;
+}
+
+#page-content {
+    min-height: 45rem;
+}
+
+/* 版头 */
+
+#header {
+    margin: 0 auto;
+    max-width: var(--header-width);
+    z-index: 10;
+    height: calc(var(--header-height) - var(--top-bar-height));
+    padding-bottom: var(--top-bar-height);
+
+    background-image: var(--logo);
+    background-repeat: no-repeat;
+    background-size: var(--logo-size);
+    background-position: 1rem calc(100% - 1rem - var(--top-bar-height));
+}
+
+#header h1,
+#header h2 {
+    margin-left: calc(var(--logo-size) + 2rem);
+}
+
+#header h1 a {
+    display: block;
+    padding-block: calc(5rem - 0.5em) calc(1em - 0.5rem);
+    color: rgb(var(--title-color));
+    background-color: transparent;
+    font-family: var(--header-font);
+    font-weight: 700;
+    font-size: var(--title-size);
+    text-transform: uppercase;
+    line-height: 0;
+}
+
+#header h2,
+#header h2 span {
+    color: rgb(var(--subtitle-color));
+    font-weight: 400;
+    font-size: var(--subtitle-size);
+}
+
+#header h2 span {
+    padding-block: 1em;
+    line-height: 0;
+}
+
+#account-topbutton {
+    background-color: transparent;
+}
+
+#search-top-box {
+    top: 4.5rem;
+}
+
+#top-bar {
+    font-size: 0.9em;
+    position: absolute;
+    width: 100%;
+    right: unset;
+    bottom: 0;
+}
+
+#top-bar ul {
+    float: right;
+}
+
+#top-bar .mobile-top-bar {
+    display: none;
+}
+
+#top-bar li {
+    margin-inline: 0;
+}
+
+#top-bar li a {
+    line-height: var(--top-bar-height);
+    padding: 0 1em;
+}
+
+@media screen and (max-width: 767px) {
+    #top-bar .mobile-top-bar {
+        display: block;
+    }
+
+    #top-bar .top-bar {
+        display: none;
+    }
+}
+
+/* 侧边栏 */
+
+#side-bar {
+    clear: none;
+    float: none;
+    position: absolute;
+    padding: 0;
+    width: 17em;
+}
+
+#side-bar .side-block {
+    padding: 1em;
+    margin-block-end: 1em;
+}
+
+#side-bar p {
+    margin-block: 0;
+}
+
+/* 元素 */
+
+a {
+    color: rgb(var(--link-color));
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    background-color: transparent;
+}
+
+a.newpage {
+    color: rgb(var(--link-color), 0.65);
+}
+
+h1, h2, h3, h4, h5, h6,
+#page-title, .meta-title {
+    font-family: var(--title-font);
+}
+
+#page-title, .meta-title {
+    border-color: transparent;
+}
+
+.meta-title p {
+    margin-block: 0;
+}

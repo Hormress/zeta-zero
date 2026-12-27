@@ -1,0 +1,25 @@
+{
+  "name": "zeta-zero",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "http-server . 8080 -c-1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hormress/zeta-zero.git"
+  },
+  "keywords": [],
+  "author": "Hormress",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Hormress/zeta-zero/issues"
+  },
+  "homepage": "https://github.com/Hormress/zeta-zero#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "lightningcss-cli": "^1.33.0"
+  }
+}
