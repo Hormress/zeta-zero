@@ -27,7 +27,7 @@
     --subtitle-size: calc(var(--true-font-size) * 1.25);
     --subtitle-color: var(--main-text-color);
 
-    --main-content-width: 72rem;
+    --main-content-width: 68rem;
 
     font-size: 16px; /* 1REM=16PX */
 
@@ -46,7 +46,7 @@
     --display-font: "Familjen Grotesk", "Noto Sans SC", sans-serif;
     --serif-font: "Libertinus Serif", "Noto Serif SC", serif;
     --sans-font: "Google Sans", "Noto Sans SC", sans-serif;
-    --mono-font: "Fira Code", monospace;
+    --mono-font: "Fira Code", "Noto Serif SC", monospace;
 }
 
 /* 页面 */
@@ -170,7 +170,7 @@ body {
     float: none;
     position: absolute;
     padding: 0;
-    width: 17em;
+    width: 16em;
 }
 
 #side-bar .side-block {
@@ -178,7 +178,15 @@ body {
     margin-block-end: 1em;
 }
 
-#side-bar p {
+#side-bar .heading {
+    margin-block-end: 0.25em;
+}
+
+#side-bar .heading:not(:first-child) {
+    margin-block-start: 1em;
+}
+
+#side-bar .heading p {
     margin-block: 0;
 }
 
@@ -205,8 +213,13 @@ h1, h2, h3, h4, h5, h6,
 
 #page-title, .meta-title {
     border-color: transparent;
+    padding-block-start: 0;
 }
 
 .meta-title p {
     margin-block: 0;
+}
+
+input, textarea {
+    font-family: var(--code-font);
 }
